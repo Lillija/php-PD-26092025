@@ -3,17 +3,30 @@
 $books = [
     1 => [
         'title' => 'The Great Gatsby',
-        'author' => 'F. Scott Fitzgerald'
+        'author' => 'F. Scott Fitzgerald',
+        'status' => 'available'
     ],
     2 => [
         'title' => '1984',
-        'author' => 'George Orwell'
+        'author' => 'George Orwell',
+        'status' => 'available'
     ],
     3 => [
         'title' => 'Pride and Prejudice',
-        'author' => 'Jane Austen'
+        'author' => 'Jane Austen',
+        'status' => 'not available'
     ]
 ];
+function showAllBooks($books)
+{
+    foreach ($books as $id => $book) {
+        displayBook($id, $book);
+    }
+};
+function showABook ($books){
+    $id = readline("Enter book id: ");
+            displayBook($id, $books[$id]);
+};
 
 function addBook(&$books)
 {
@@ -34,6 +47,7 @@ function displayBook($id, $book)
 }
 
 
+
 echo "\n\nWelcome to the Library\n";
 
 $continue = true;
@@ -48,15 +62,10 @@ do {
 
     switch ($choice) {
         case 1:
-            foreach ($books as $id => $book) {
-                displayBook($id, $book);
-            }
-
+            showAllBooks($books);
             break;
         case 2:
-            $id = readline("Enter book id: ");
-            displayBook($id, $books[$id]);
-
+            showABook($books);
             break;
         case 3:
             addBook($books);
