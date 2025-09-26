@@ -15,24 +15,28 @@ $books = [
     ]
 ];
 
-function addBook(&$books) {
+function addBook(&$books)
+{
     $title = readline("Enter title: ");
     $author = readline("Enter author: ");
     $books[] = ['title' => $title, 'author' => $author];
 }
 
-function deleteBook(&$books) {
+function deleteBook(&$books)
+{
     $id = readline("Enter book ID you want to delete: ");
     unset($books[$id]);
 }
 
-function displayBook($id, $book) {
-    echo "ID: {$id} // Title: ". $book['title'] . " // Author: " . $book['author']. "\n\n";
+function displayBook($id, $book)
+{
+    echo "ID: {$id} // Title: " . $book['title'] . " // Author: " . $book['author'] . "\n\n";
 }
 
 
 echo "\n\nWelcome to the Library\n";
 
+$continue = true;
 do {
     echo "\n\n";
     echo "1 - show all books\n";
@@ -62,7 +66,7 @@ do {
             break;
         case 5:
             echo "Goodbye!\n";
-            $continue = true;
+            $continue = false;
             break;
         case 13:
             print_r($books); // hidden option to see full $books content
@@ -70,5 +74,4 @@ do {
         default:
             echo "Invalid choice\n";
     };
-
-} while ($continue == false);
+} while ($continue == true);
