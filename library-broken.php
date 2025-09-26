@@ -17,6 +17,7 @@ $books = [
 
 function addBook(&$books) {
     $title = readline("Enter title: ");
+    $author = readline("Enter author: ");
     $books[] = ['title' => $title, 'author' => $author];
 }
 
@@ -61,7 +62,7 @@ do {
             break;
         case 5:
             echo "Goodbye!\n";
-            $continue = false;
+            $continue = true;
             break;
         case 13:
             print_r($books); // hidden option to see full $books content
@@ -70,4 +71,4 @@ do {
             echo "Invalid choice\n";
     };
 
-} while ($continue == true);
+} while ($continue == false);
